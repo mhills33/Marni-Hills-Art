@@ -48,25 +48,28 @@
     h1 { font-size: clamp(2.8rem, 7vw, 5rem); letter-spacing: .035em; line-height: 1; margin: 0; }
     .subtitle { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font-size: .78rem; margin: 17px 0 28px; }
     .intro-line { color: var(--muted); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; margin: 24px auto 0; }
+
+    /* Featured artwork: the whole piece is always shown, never cropped */
     .hero-carousel { position: relative; max-width: 780px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(189,164,119,.3); background: #171321; }
-    .carousel-inner { position: relative; aspect-ratio: 16 / 9; }
+    .carousel-inner { position: relative; aspect-ratio: 1 / 1; max-height: 700px; width: 100%; }
     .carousel-slide {
-      position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease;
-      display: grid; place-items: center; overflow: hidden;
+      position: absolute; inset: 0; margin: 0; padding: 26px 26px 20px;
+      opacity: 0; visibility: hidden;
+      transition: opacity 1s ease, visibility 1s;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
       background:
-        radial-gradient(ellipse at 50% 45%, rgba(132,94,155,.52), transparent 38%),
-        radial-gradient(ellipse at 75% 20%, rgba(190,155,111,.22), transparent 30%),
+        radial-gradient(ellipse at 50% 45%, rgba(132,94,155,.42), transparent 55%),
         linear-gradient(135deg, #15111f, #282039 55%, #11101b);
     }
-    .carousel-slide:nth-child(2) { background: radial-gradient(ellipse at 25% 60%, rgba(126,80,105,.55), transparent 36%), linear-gradient(120deg,#100e18,#292036,#12121d); }
-    .carousel-slide:nth-child(3) { background: radial-gradient(ellipse at 70% 40%, rgba(75,104,130,.5), transparent 38%), linear-gradient(130deg,#11101b,#24213a,#17111f); }
-    .carousel-slide:nth-child(4) { background: radial-gradient(ellipse at 40% 30%, rgba(173,137,91,.35), transparent 35%), linear-gradient(130deg,#17121d,#302039,#10101a); }
-    .carousel-slide.active { opacity: 1; }
-    .carousel-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .slide-caption { position: relative; z-index: 1; color: rgba(245,235,248,.85); text-shadow: 0 2px 15px #000; font-family: "Cormorant Garamond",serif; font-size: clamp(1.2rem,3vw,2rem); letter-spacing: .08em; }
+    .carousel-slide.active { opacity: 1; visibility: visible; }
+    .carousel-slide img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+    .slide-caption { flex: none; line-height: 1.35; }
+    .slide-title { display: block; color: #f5ebf8; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: .04em; }
+    .slide-details { display: block; margin-top: 4px; color: var(--muted); font-size: .85rem; letter-spacing: .03em; }
     .carousel-indicators { display: flex; justify-content: center; gap: 10px; padding: 17px 0 0; }
     .carousel-indicator { width: 7px; height: 7px; border: 0; border-radius: 50%; background: #786b83; opacity: .55; cursor: pointer; padding: 0; }
     .carousel-indicator.active { background: var(--gold); opacity: 1; transform: scale(1.25); }
+
     .about { margin-top: 30px; padding: 38px clamp(22px, 5vw, 58px); text-align: center; }
     h2 { font-size: clamp(2rem,4vw,2.8rem); color: #e8d9c1; margin: 0 0 14px; }
     .about p { max-width: 720px; margin: 0 auto; color: var(--muted); }
@@ -76,9 +79,7 @@
     .category-card {
       min-height: 210px; display: flex; align-items: end; padding: 22px;
       position: relative; overflow: hidden; border: 1px solid rgba(189,164,119,.22);
-      background:
-        radial-gradient(ellipse at 70% 30%, rgba(137,103,153,.42), transparent 38%),
-        linear-gradient(135deg,#191522,#30243a 55%,#14121d);
+      background: radial-gradient(ellipse at 70% 30%, rgba(137,103,153,.42), transparent 38%), linear-gradient(135deg,#191522,#30243a 55%,#14121d);
       transition: transform .3s ease, border-color .3s ease;
     }
     .category-card:nth-child(2) { background: radial-gradient(ellipse at 25% 35%,rgba(163,111,91,.35),transparent 40%),linear-gradient(135deg,#18131b,#302333,#14121d); }
@@ -93,6 +94,8 @@
     @media (max-width: 650px) {
       .container { width: min(100% - 24px, 1100px); padding-top: 18px; }
       .hero { padding: 38px 16px 34px; }
+      .carousel-inner { aspect-ratio: 4 / 5; }
+      .carousel-slide { padding: 16px 14px; gap: 12px; }
       .category-grid { grid-template-columns: 1fr; }
       .category-card { min-height: 175px; }
       .about, .work { padding: 28px 18px; }
@@ -104,12 +107,38 @@
     <header class="hero">
       <h1>Marni Hills</h1>
       <div class="subtitle">Art &amp; Other Worlds</div>
+
+      <!-- FEATURED ARTWORK: to swap a piece, change the image file name, alt text, title and details -->
       <div class="hero-carousel" aria-label="Featured artwork">
         <div class="carousel-inner">
-          <div class="carousel-slide active"><img src="images/marni-feature-01.jpg" alt="Featured Marni Hills artwork" onerror="this.style.display='none'"><span class="slide-caption">Featured artwork</span></div>
-          <div class="carousel-slide"><img src="images/marni-feature-02.jpg" alt="Featured Marni Hills artwork" onerror="this.style.display='none'"><span class="slide-caption">The curious &amp; the sacred</span></div>
-          <div class="carousel-slide"><img src="images/marni-feature-03.jpg" alt="Featured Marni Hills artwork" onerror="this.style.display='none'"><span class="slide-caption">Dreams beyond the familiar</span></div>
-          <div class="carousel-slide"><img src="images/marni-feature-04.jpg" alt="Featured Marni Hills artwork" onerror="this.style.display='none'"><span class="slide-caption">Other worlds</span></div>
+          <figure class="carousel-slide active">
+            <img src="images/msh-mixedmedia-01.jpg" alt="Asian Cat Warrior, found object artwork by Marni Hills" onerror="this.style.display='none'">
+            <figcaption class="slide-caption">
+              <span class="slide-title">Asian Cat Warrior</span>
+              <span class="slide-details">2026 &middot; Found objects &middot; 16 &times; 20 in &middot; Available</span>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="images/msh-mixedmedia-02.jpg" alt="Sacred Heart, found object artwork by Marni Hills" onerror="this.style.display='none'">
+            <figcaption class="slide-caption">
+              <span class="slide-title">Sacred Heart</span>
+              <span class="slide-details">2026 &middot; Found objects &middot; 18 &times; 18 in &middot; Available</span>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="images/msh-mixedmedia-03.jpg" alt="Te Amodoro, framed found object artwork by Marni Hills" onerror="this.style.display='none'">
+            <figcaption class="slide-caption">
+              <span class="slide-title">&ldquo;Te Amodoro&rdquo;</span>
+              <span class="slide-details">2026 &middot; Found objects &middot; 8 &times; 10 in, framed &middot; Available</span>
+            </figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="images/msh-mixedmedia-04.jpg" alt="Te Amo Un Chorro, framed found object artwork by Marni Hills" onerror="this.style.display='none'">
+            <figcaption class="slide-caption">
+              <span class="slide-title">&ldquo;Te Amo Un Chorro&rdquo;</span>
+              <span class="slide-details">2026 &middot; Found objects &middot; 8 &times; 10 in, framed &middot; Available</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
       <div class="carousel-indicators" aria-label="Choose featured slide">
@@ -141,14 +170,17 @@
       <h2>Photography</h2>
       <div class="gallery-placeholder">Your photography gallery will go here.</div>
     </section>
+
     <section class="panel work" id="mixed-media">
       <h2>Mixed Media Wall Art</h2>
       <div class="gallery-placeholder">Your mixed media gallery will go here.</div>
     </section>
+
     <section class="panel work" id="collages">
       <h2>Collages</h2>
       <div class="gallery-placeholder">Your collage gallery will go here.</div>
     </section>
+
     <section class="panel work" id="paintings">
       <h2>Acrylic Paintings</h2>
       <div class="gallery-placeholder">Your acrylic painting gallery will go here.</div>
@@ -162,6 +194,7 @@
     const dots = [...document.querySelectorAll('.carousel-indicator')];
     let current = 0;
     let timer;
+
     function showSlide(index) {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
@@ -169,7 +202,7 @@
     }
     function startCarousel() {
       clearInterval(timer);
-      timer = setInterval(() => showSlide(current + 1), 4500);
+      timer = setInterval(() => showSlide(current + 1), 5500);
     }
     dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startCarousel(); }));
     startCarousel();
