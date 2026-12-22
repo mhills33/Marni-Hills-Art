@@ -89,6 +89,15 @@
     .category-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
     .category-card::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(8,7,13,.88),transparent 75%); }
     .category-card span { position: relative; z-index: 1; color: #f2e9f3; font: 400 clamp(1.5rem,3vw,2.1rem) "Cormorant Garamond",serif; }
+    /* Gallery pieces: photo, title, details, then an optional story */
+    .piece-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 44px 32px; margin-top: 26px; }
+    .piece { margin: 0; }
+    .piece-photo { aspect-ratio: 1 / 1; padding: 18px; display: flex; border: 1px solid rgba(189,164,119,.22); background: radial-gradient(ellipse at 50% 45%, rgba(132,94,155,.3), transparent 60%), #171321; }
+    .piece-photo img { width: 100%; height: 100%; min-width: 0; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.45)); }
+    .piece h3 { margin: 18px 0 2px; font-size: 1.75rem; font-weight: 400; line-height: 1.2; color: #f2e9f3; }
+    .piece-details { margin: 0; color: var(--gold); font-size: .85rem; letter-spacing: .03em; }
+    .piece-story { margin: 12px 0 0; color: var(--muted); font-size: .97rem; }
+    .piece-story:empty { display: none; }
     .gallery-placeholder { margin-top: 22px; padding: 26px; border: 1px dashed rgba(189,164,119,.25); text-align: center; color: #a99db5; font-size: .9rem; }
     footer { text-align: center; padding: 34px 12px 0; color: #8f849b; font-size: .8rem; letter-spacing: .08em; }
     @media (max-width: 650px) {
@@ -98,6 +107,7 @@
       .carousel-slide { padding: 16px 14px; gap: 12px; }
       .category-grid { grid-template-columns: 1fr; }
       .category-card { min-height: 175px; }
+      .piece-grid { grid-template-columns: 1fr; gap: 38px; }
       .about, .work { padding: 28px 18px; }
     }
   </style>
@@ -173,7 +183,33 @@
 
     <section class="panel work" id="mixed-media">
       <h2>Mixed Media Wall Art</h2>
-      <div class="gallery-placeholder">Your mixed media gallery will go here.</div>
+      <!-- To add or change a story, type between <p class="piece-story"> and </p>. Left empty, it stays hidden. -->
+      <div class="piece-grid">
+        <article class="piece">
+          <div class="piece-photo"><img src="images/msh-mixedmedia-01.jpg" alt="Asian Cat Warrior, found object artwork by Marni Hills" loading="lazy" onerror="this.style.display='none'"></div>
+          <h3>Asian Cat Warrior</h3>
+          <p class="piece-details">2026 &middot; Found objects &middot; 16 &times; 20 in &middot; Available</p>
+          <p class="piece-story">The warrior cat came from the punk rock <em>tianguis</em>, or open-air market, in Mexico City. He sits on a pure silk scarf, a gift from a Chinese vendor in my jewelry business days, inside an arch from a religious artifacts store on Mesones in San Miguel de Allende. The Buddha and charms are from a little shop in India.</p>
+        </article>
+        <article class="piece">
+          <div class="piece-photo"><img src="images/msh-mixedmedia-02.jpg" alt="Sacred Heart, found object artwork by Marni Hills" loading="lazy" onerror="this.style.display='none'"></div>
+          <h3>Sacred Heart</h3>
+          <p class="piece-details">2026 &middot; Found objects &middot; 18 &times; 18 in &middot; Available</p>
+          <p class="piece-story">The arch is the base of an <em>equipal</em>, a traditional Mexican chair, that I found dumped in a field. The winged heart came from a religious artifacts store in San Miguel de Allende, and the leather is scrap I&rsquo;ve carried around for decades from the buy-by-the-pound bins at Michael Levine in Los Angeles. I made the <em>hojalata</em> (tinwork) myself, out of a turkey roasting pan from the Soriana grocery store.</p>
+        </article>
+        <article class="piece">
+          <div class="piece-photo"><img src="images/msh-mixedmedia-03.jpg" alt="Te Amodoro, found object artwork by Marni Hills" loading="lazy" onerror="this.style.display='none'"></div>
+          <h3>&ldquo;Te Amodoro&rdquo;</h3>
+          <p class="piece-details">2026 &middot; Found objects &middot; 8 &times; 10 in, framed &middot; Available</p>
+          <p class="piece-story">Cheeky Mexican slang that runs two declarations together: <em>te amo</em>, &ldquo;I love you,&rdquo; and <em>te adoro</em>, &ldquo;I adore you.&rdquo; The beaded eye is from a trim shop in Mexico City&rsquo;s Centro Hist&oacute;rico. The paper behind Jesus is a real letter from the late 1800s, found at a Paris flea market. The cord-wrapped pendant, charms and beads came from China in my jewelry days.</p>
+        </article>
+        <article class="piece">
+          <div class="piece-photo"><img src="images/msh-mixedmedia-04.jpg" alt="Te Amo Un Chorro, found object artwork by Marni Hills" loading="lazy" onerror="this.style.display='none'"></div>
+          <h3>&ldquo;Te Amo Un Chorro&rdquo;</h3>
+          <p class="piece-details">2026 &middot; Found objects &middot; 8 &times; 10 in, framed &middot; Available</p>
+          <p class="piece-story">Funny Mexican slang for &ldquo;I love you a ton.&rdquo; A <em>chorro</em> is a gush or stream of water, so this is love that comes pouring out. Just don&rsquo;t forget the <em>un</em>: without it, <em>chorro</em> means diarrhea! The tiny cat is from a postage stamp found at a Paris flea market, the heart with rays is from the <em>mirador</em> on the Salida a Quer&eacute;taro in San Miguel de Allende, and the charms are from my jewelry days.</p>
+        </article>
+      </div>
     </section>
 
     <section class="panel work" id="collages">
